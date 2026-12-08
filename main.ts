@@ -51,8 +51,10 @@ function checkInputs(): void {
 }
 
 function emptyOutput(): void {
-  rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
+  for (const entry of readdirSync(OUT)) {
+    rmSync(join(OUT, entry), { recursive: true, force: true });
+  }
 }
 
 function copyTree(): void {
